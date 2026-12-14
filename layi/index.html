@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e13">
+
+  <title>LAAYI | ۶ حدس، یک لایی!</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stories.css">
+</head>
+
+<body>
+
+  <div class="background"></div>
+  <div class="background-overlay"></div>
+
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-ball">⚽</span>
+      <span class="brand-text">
+        <strong>LAAYI<span>.</span></strong>
+        <small>۶ حدس، یک لایی!</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button class="icon-button" id="statsButton" aria-label="آمار">▥</button>
+      <button class="icon-button" id="helpButton" aria-label="راهنما">؟</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- استوری‌ها -->
+    <section class="stories-section">
+
+      <div class="stories-heading">
+        <div>
+          <span class="stories-eyebrow">تازه‌های LAAYI</span>
+          <h2>استوری‌ها</h2>
+        </div>
+
+        <span class="stories-live">● به‌روز شو</span>
+      </div>
+
+      <div
+        class="stories-list"
+        id="storiesList"
+        aria-label="استوری‌های LAAYI"
+      ></div>
+
+    </section>
+
+
+    <!-- معرفی بازی -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="challenge-label">
+          <span class="live-dot"></span>
+          چالش روزانه شماره ۰۰۱
+        </div>
+
+        <h1>۶ حدس، <span>یک لایی!</span></h1>
+
+        <p>
+          فوتبالیست مخفی امروز رو پیدا کن.
+          هر حدس تو رو به جواب نزدیک‌تر می‌کنه!
+        </p>
+      </div>
+
+      <div class="hero-decoration" aria-hidden="true">
+        <span>⚽</span>
+      </div>
+    </section>
+
+
+    <!-- داشبورد بازی -->
+    <div class="dashboard-grid">
+
+      <section class="table-section">
+
+        <div class="section-heading">
+          <div>
+            <span class="gold-text">بررسی حدس‌ها</span>
+            <h2>جدول مقایسه</h2>
+          </div>
+
+          <span class="table-count" id="tableCount">۰ از ۶</span>
+        </div>
+
+        <div class="table-description">
+          ویژگی‌های هر حدس رو با جواب مخفی مقایسه کن.
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>نام</th>
+                <th>نوع</th>
+                <th>ملیت</th>
+                <th>پست</th>
+                <th>باشگاه</th>
+                <th>لیگ</th>
+                <th>سن</th>
+              </tr>
+            </thead>
+
+            <tbody id="guessTable">
+              <tr class="empty-row">
+                <td colspan="7">
+                  هنوز حدسی ثبت نکردی.
+                  <br>
+                  اولین حدست رو وارد کن!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span class="table-footer-icon">ℹ</span>
+          برای دیدن همه ستون‌ها، جدول رو به چپ و راست بکش.
+        </div>
+
+      </section>
+
+
+      <aside class="game-panel">
+
+        <section class="mystery-card">
+          <div class="mystery-info">
+            <span class="gold-text">هویت مخفی امروز</span>
+            <h2>حدس بزن کیه؟</h2>
+            <p>
+              یک چهره از فوتبال ایران یا جهان انتخاب شده.
+              با مقایسه ویژگی‌ها پیداش کن.
+            </p>
+            <span class="category-tag">بازیکن، مربی یا اسطوره</span>
+          </div>
+
+          <div class="mystery-symbol">?</div>
+        </section>
+
+
+        <section class="attempt-section">
+          <div class="attempt-info">
+            <span class="muted">فرصت‌های باقی‌مانده</span>
+
+            <div class="attempt-count">
+              <strong id="remaining">۶</strong>
+              <span>/ ۶</span>
+            </div>
+          </div>
+
+          <div class="attempt-circles" id="attemptCircles"></div>
+        </section>
+
+
+        <section class="search-section">
+          <div class="search-heading">
+            <label for="playerInput">حدس تو چیه؟</label>
+            <span class="search-step">مرحله بازی</span>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+
+            <input
+              id="playerInput"
+              type="text"
+              placeholder="اسم بازیکن یا مربی رو وارد کن..."
+              autocomplete="off"
+            >
+
+            <button
+              id="clearButton"
+              class="clear-button"
+              type="button"
+              aria-label="پاک کردن"
+            >×</button>
+          </div>
+
+          <div id="suggestions" class="suggestions hidden"></div>
+
+          <button id="submitButton" class="submit-button" type="button">
+            ثبت حدس <span>←</span>
+          </button>
+
+          <p id="message" class="message" aria-live="polite"></p>
+        </section>
+
+
+        <section class="hints-section">
+          <div class="section-heading">
+            <div>
+              <span class="gold-text">کمک برای پیدا کردن جواب</span>
+              <h2>سرنخ‌های امروز</h2>
+            </div>
+
+            <span class="hint-icon">💡</span>
+          </div>
+
+          <p class="hints-description">
+            هر سرنخ فقط یک‌بار قابل استفاده است.
+            با دقت از راهنمایی‌ها استفاده کن!
+          </p>
+
+          <div class="hint-buttons">
+            <button class="hint-button" id="hintNationality" type="button">
+              <span class="hint-button-icon">🌍</span>
+              <span class="hint-button-title">سرنخ ملیت</span>
+              <span class="hint-status">استفاده نشده</span>
+            </button>
+
+            <button class="hint-button" id="hintPosition" type="button">
+              <span class="hint-button-icon">⚽</span>
+              <span class="hint-button-title">سرنخ نقش</span>
+              <span class="hint-status">استفاده نشده</span>
+            </button>
+
+            <button class="hint-button" id="hintClub" type="button">
+              <span class="hint-button-icon">🏆</span>
+              <span class="hint-button-title">سرنخ باشگاه</span>
+              <span class="hint-status">استفاده نشده</span>
+            </button>
+          </div>
+
+          <div class="hint-result hidden" id="hintResult"></div>
+        </section>
+
+
+        <section id="resultSection" class="result-section hidden"></section>
+
+      </aside>
+
+    </div>
+
+
+    <!-- راهنما -->
+    <section class="guide-card" id="guide">
+
+      <div class="guide-header">
+        <div class="section-heading">
+          <div>
+            <span class="gold-text">چطور بازی کنیم؟</span>
+            <h2>راهنمای لایی</h2>
+          </div>
+        </div>
+
+        <span class="guide-icon">ⓘ</span>
+      </div>
+
+      <p>
+        نام یک فوتبالیست یا مربی رو وارد کن.
+        ویژگی‌های اون با جواب مخفی مقایسه می‌شه.
+        با رنگ‌ها مسیر درست رو پیدا کن!
+      </p>
+
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-color exact"></span>
+          <span>تطبیق دقیق</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color close"></span>
+          <span>نزدیک یا هم‌پوشان</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color wrong"></span>
+          <span>متفاوت</span>
+        </div>
+      </div>
+
+      <p class="guide-note">
+        در ستون سن، فلش رو به بالا یعنی جواب بزرگ‌تره
+        و فلش رو به پایین یعنی جواب کوچک‌تره.
+      </p>
+
+    </section>
+
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <div class="footer-ball">⚽</div>
+      <p>یک چالش جدید، هر روز</p>
+      <small>LAAYI © 2026</small>
+    </footer>
+
+  </main>
+
+
+  <!-- نمایش تمام‌صفحه استوری -->
+  <div
+    class="story-viewer hidden"
+    id="storyViewer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="نمایش استوری"
+    aria-hidden="true"
+  >
+
+    <div class="story-backdrop" id="storyBackdrop"></div>
+
+    <div class="story-viewer-card">
+
+      <div class="story-progress" id="storyProgress"></div>
+
+      <div class="story-viewer-header">
+
+        <div class="story-profile">
+          <div class="story-profile-avatar" id="storyAvatar">⚽</div>
+
+          <div>
+            <strong id="storyTitle">LAAYI</strong>
+            <small id="storyNumber">۱ از ۲</small>
+          </div>
+        </div>
+
+        <button
+          class="story-close"
+          id="storyClose"
+          type="button"
+          aria-label="بستن استوری"
+        >×</button>
+
+      </div>
+
+      <div class="story-content" id="storyContent"></div>
+
+      <div class="story-navigation">
+        <button id="storyPrev" type="button">قبلی</button>
+        <button id="storyNext" type="button">بعدی</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- راهنمای بازی -->
+  <div class="modal hidden" id="helpModal">
+    <div class="modal-content">
+
+      <button class="modal-close" id="closeModal" type="button">×</button>
+
+      <span class="gold-text">راهنمای بازی</span>
+      <h2>چطور لایی بزنیم؟</h2>
+
+      <p>
+        برای پیدا کردن چهره مخفی، ۶ فرصت داری.
+        بعد از هر حدس، ویژگی‌ها در جدول مقایسه می‌شن.
+      </p>
+
+      <p>
+        سبز یعنی تطبیق دقیق، زرد یعنی نزدیک یا هم‌پوشان،
+        و خاکستری یعنی متفاوت.
+      </p>
+
+      <p>
+        می‌تونی از سه سرنخ کمکی هم برای پیدا کردن جواب استفاده کنی.
+      </p>
+
+    </div>
+  </div>
+
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="stories.js"></script>
+
+</body>
+</html>
